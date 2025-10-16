@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Yummy - Food Delivery</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #c9a58a 0%, #d4b5a0 100%);
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 20px auto;
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+        }
+
+        /* Header */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 40px;
+            border-bottom: 1px solid #eee;
+        }
+
+        .logo-section {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .menu-icon {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+            cursor: pointer;
+        }
+
+        .menu-icon span {
+            width: 30px;
+            height: 3px;
+            background: #333;
+            border-radius: 2px;
+        }
+
+        .logo {
+            font-size: 28px;
+            font-weight: bold;
+            color: #ff0000;
+        }
+
+        nav {
+            display: flex;
+            gap: 30px;
+            align-items: center;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #333;
+            font-size: 15px;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: #ff0000;
+        }
+
+        nav a:first-child {
+            color: #ff0000;
+            border-bottom: 2px solid #ff0000;
+            padding-bottom: 3px;
+        }
+
+        .phone {
+            color: #ff0000;
+            font-weight: 500;
+        }
+
+        .header-right {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .account {
+            cursor: pointer;
+            color: #333;
+        }
+
+        .cart {
+            position: relative;
+            cursor: pointer;
+        }
+
+        .cart-badge {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            background: #ff0000;
+            color: white;
+            border-radius: 50%;
+            width: 20px;
+            height: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+        }
+
+        .confirm-btn {
+            background: #ff0000;
+            color: white;
+            border: none;
+            padding: 12px 28px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: transform 0.2s;
+        }
+
+        .confirm-btn:hover {
+            transform: scale(1.05);
+        }
+
+        /* Hero Section */
+        .hero {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            padding: 60px 40px;
+            gap: 40px;
+            align-items: center;
+        }
+
+        .hero-left h1 {
+            font-size: 48px;
+            color: #333;
+            margin-bottom: 30px;
+            line-height: 1.2;
+        }
+
+        .location {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: #666;
+            margin-bottom: 15px;
+        }
+
+        .location-pin {
+            color: #ff0000;
+            font-size: 20px;
+        }
+
+        .search-bar {
+            display: flex;
+            background: white;
+            border: 1px solid #ddd;
+            border-radius: 30px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            max-width: 500px;
+        }
+
+        .search-bar input {
+            flex: 1;
+            border: none;
+            padding: 15px 25px;
+            font-size: 15px;
+            outline: none;
+        }
+
+        .search-bar button {
+            background: #ff0000;
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: background 0.3s;
+        }
+
+        .search-bar button:hover {
+            background: #cc0000;
+        }
+
+        .hero-right {
+            position: relative;
+            height: 400px;
+        }
+
+        .food-image {
+            position: absolute;
+            border-radius: 50%;
+            overflow: hidden;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+        }
+
+        .food-image.large {
+            width: 280px;
+            height: 280px;
+            right: 80px;
+            top: 50px;
+            z-index: 2;
+        }
+
+        .food-image.small-top {
+            width: 150px;
+            height: 150px;
+            right: 20px;
+            top: 0;
+            z-index: 3;
+        }
+
+        .food-image.small-bottom {
+            width: 180px;
+            height: 180px;
+            right: 280px;
+            bottom: 20px;
+            z-index: 3;
+        }
+
+        .food-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .lemon {
+            position: absolute;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: #f4e04d;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+
+        /* Categories */
+        .categories {
+            padding: 0 40px 40px;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+
+        .category-card {
+            background: white;
+            border: 1px solid #eee;
+            border-radius: 12px;
+            overflow: hidden;
+            cursor: pointer;
+            transition: transform 0.3s, box-shadow 0.3s;
+            position: relative;
+        }
+
+        .category-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+        }
+
+        .category-card img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+
+        .category-label {
+            position: absolute;
+            bottom: 20px;
+            left: 20px;
+            background: white;
+            padding: 12px 24px;
+            border-radius: 8px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+
+        .category-icon {
+            color: #ff0000;
+            font-size: 20px;
+        }
+
+        .arrow {
+            color: #ff0000;
+            font-size: 18px;
+        }
+
+        .nav-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            padding: 20px 0 40px;
+        }
+
+        .nav-btn {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            border: none;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            transition: transform 0.2s;
+        }
+
+        .nav-btn.prev {
+            background: #ffe5e5;
+            color: #ff0000;
+        }
+
+        .nav-btn.next {
+            background: #ff0000;
+            color: white;
+        }
+
+        .nav-btn:hover {
+            transform: scale(1.1);
+        }
+
+        .privacy-modal {
+            position: fixed;
+            bottom: 100px;
+            right: 40px;
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            max-width: 350px;
+            animation: slideUp 0.4s ease-out;
+        }
+
+        @keyframes slideUp {
+            from {
+                transform: translateY(20px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        .privacy-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: start;
+            margin-bottom: 15px;
+        }
+
+        .privacy-title {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 600;
+            font-size: 16px;
+        }
+
+        .cookie-icon {
+            color: #ff0000;
+            font-size: 24px;
+        }
+
+        .close-btn {
+            background: none;
+            border: none;
+            font-size: 20px;
+            cursor: pointer;
+            color: #999;
+        }
+
+        .privacy-text {
+            color: #666;
+            font-size: 14px;
+            line-height: 1.6;
+            margin-bottom: 15px;
+        }
+
+        .see-more {
+            color: #ff0000;
+            font-weight: 600;
+            cursor: pointer;
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="logo-section">
+                <div class="menu-icon">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+                <div class="logo">yummy.</div>
+            </div>
+            <nav>
+                <a href="#">Find Food</a>
+                <a href="#">Catagories</a>
+                <a href="#">Restaurant</a>
+                <a href="#">About Us</a>
+                <span class="phone">● +88012345678</span>
+            </nav>
+            <div class="header-right">
+                <div class="account">Account ▾</div>
+                <div class="cart">
+                    🛒
+                    <span class="cart-badge">0</span>
+                </div>
+                <button class="confirm-btn">Confirm Order</button>
+            </div>
+        </header>
+
+        <div class="hero">
+            <div class="hero-left">
+                <div class="location">
+                    <span class="location-pin">📍</span>
+                    <span>Washington</span>
+                </div>
+                <h1>Discover Restaurants that deliver near you</h1>
+                <div class="search-bar">
+                    <input type="text" placeholder="Enter delivery address">
+                    <button>✓ Ok</button>
+                </div>
+            </div>
+            <div class="hero-right">
+                <div class="food-image large">
+                    <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=500&h=500&fit=crop" alt="Burger">
+                </div>
+                <div class="food-image small-top">
+                    <img src="https://images.unsplash.com/photo-1513104890138-7c749659a591?w=300&h=300&fit=crop" alt="Pizza">
+                </div>
+                <div class="food-image small-bottom">
+                    <img src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=300&h=300&fit=crop" alt="Salad">
+                </div>
+                <div class="lemon" style="bottom: 80px; right: 150px;"></div>
+                <div class="lemon" style="bottom: 180px; right: 340px; width: 50px; height: 50px;"></div>
+            </div>
+        </div>
+
+        <div class="categories">
+            <div class="category-card">
+                <img src="https://images.unsplash.com/photo-1540189549336-e6e99c3679fe?w=600&h=400&fit=crop" alt="Food">
+                <div class="category-label">
+                    Food <span class="arrow">→</span>
+                </div>
+            </div>
+            <div class="category-card">
+                <img src="https://images.unsplash.com/photo-1513104890138-7c749659a591?w=600&h=400&fit=crop" alt="Pizza">
+                <div class="category-label">
+                    Pizza <span class="arrow">→</span>
+                </div>
+            </div>
+            <div class="category-card">
+                <img src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=600&h=400&fit=crop" alt="Healthy">
+                <div class="category-label">
+                     Healthy <span class="arrow">→</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="nav-buttons">
+            <button class="nav-btn prev">‹</button>
+            <button class="nav-btn next">›</button>
+        </div>
+    </div>
+</body>
+</html>

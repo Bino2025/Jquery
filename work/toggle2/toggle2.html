@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Developer / Designer Toggle</title>
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js" integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo=" crossorigin="anonymous"></script>
+
+
+  <!-- Font Awesome Icons -->
+  <link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css"
+  />
+
+  <style>
+    body {
+      font-family: "Poppins", sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      background-color: #f6f6f6;
+    }
+
+    .toggle-container {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      font-size: 20px;
+    }
+
+    .toggle {
+      width: 180px;
+      height: 60px;
+      background-color: #c2f7cf;
+      border-radius: 50px;
+      position: relative;
+      cursor: pointer;
+      transition: background-color 0.4s ease;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 20px;
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    }
+
+    .toggle .switch {
+      width: 50px;
+      height: 50px;
+      background-color: #fff;
+      border-radius: 15px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: absolute;
+      left: 10px;
+      transition: all 0.4s ease;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+      font-size: 22px;
+    }
+
+    .toggle.designer {
+      background-color: #ffedb3;
+    }
+
+    .toggle.designer .switch {
+      left: calc(100% - 60px);
+    }
+
+    .toggle span {
+      font-weight: 600;
+      color: #999;
+      transition: color 0.3s;
+    }
+
+    .toggle.active-dev .dev-label {
+      color: #000;
+    }
+
+    .toggle.designer .des-label {
+      color: #000;
+    }
+    .des-label{
+        margin-left: 220px;
+    }
+    .dev-label{
+        font-weight:bolder;
+    }
+  </style>
+
+    <!-- jQuery -->
+  <script>
+    $(document).ready(function () {
+      $("#roleToggle").click(function () {
+        $(this).toggleClass("designer active-dev");
+
+        const icon = $(this).find("i");
+        if ($(this).hasClass("designer")) {
+          icon.removeClass("fa-code").addClass("fa-pen-nib");
+          $('.dev-label').css("color","grey");
+        } else {
+          icon.removeClass("fa-pen-nib").addClass("fa-code");
+          $('.dev-label').css("color","black");
+        }
+      });
+    });
+  </script>
+</head>
+<body>
+
+  <div class="toggle-container">
+    <span class="dev-label">Developer</span>
+    <div class="toggle active-dev" id="roleToggle">
+      <div class="switch">
+        <i class="fa-solid fa-code"></i>
+      </div>
+      <span class="des-label">Designer</span>
+    </div>
+  </div>
+
+
+</body>
+</html>

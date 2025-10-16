@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script src="../js/jquery-3.7.1.min.js"></script>
+</head>
+<body>
+    <p id="para">this is a <b>para</b> with bold Text</p>
+    <button id="getText">get text</button>
+    <script>
+        $("#getText").click(function(){
+            let content = $("#para").text();
+            alert("Text Content:"+ content);
+        })
+    </script>
+</body>
+</html>

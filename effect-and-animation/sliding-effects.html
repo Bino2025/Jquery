@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script src="../js/jquery-3.7.1.min.js"></script>
+</head>
+
+<body>
+    <div id="menu" style="background-color: lightblue; padding: 20px;">
+        <p>this is the menu content</p>
+    </div>
+</body>
+<button id="slideup">slideup</button>
+<button id="slidedown">slidedown</button>
+<button id="slidetoggle">slidetoggle</button>
+<script>
+    $(document).ready(function () {
+        $('#slidedown').click(function () {
+            $('#menu').slideDown(2000);
+        })
+        $('#slideup').click(function () {
+            $('#menu').slideUp(2000);
+        })
+        $('#slidetoggle').click(function () {
+            $('#menu').slideToggle(2000);
+        })
+    })
+</script>
+
+</html>
